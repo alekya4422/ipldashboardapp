@@ -4,6 +4,7 @@ import Loader from 'react-loader-spinner'
 
 import LatestMatch from '../LatestMatch'
 import MatchCard from '../MatchCard'
+import PieChart from '../PieChart'
 
 import './index.css'
 
@@ -52,6 +53,41 @@ class TeamMatches extends Component {
     this.setState({teamMatchesData: formattedData, isLoading: false})
   }
 
+  onClickBack = () => {
+    const {history} = this.props
+    if (history) {
+      history.push('/')
+    }
+  }
+
+  getMatchStatistics = () => {
+    const {teamMatchesData} = this.state
+    const {latestMatch, recentMatches = []} = teamMatchesData
+    const allMatches = latestMatch
+      ? [latestMatch, ...recentMatches]
+      : recentMatches
+
+    let won = 0
+    let lost = 0
+    let drawn = 0
+
+    allMatches.forEach(eachMatch => {
+      if (eachMatch.matchStatus === 'Won') {
+        won += 1
+      } else if (eachMatch.matchStatus === 'Lost') {
+        lost += 1
+      } else {
+        drawn += 1
+      }
+    })
+
+    return [
+      {name: 'Won', value: won},
+      {name: 'Lost', value: lost},
+      {name: 'Drawn', value: drawn},
+    ]
+  }
+
   renderRecentMatchesList = () => {
     const {teamMatchesData} = this.state
     const {recentMatches} = teamMatchesData
@@ -68,12 +104,23 @@ class TeamMatches extends Component {
   renderTeamMatches = () => {
     const {teamMatchesData} = this.state
     const {teamBannerURL, latestMatch} = teamMatchesData
+    const matchStatistics = this.getMatchStatistics()
 
     return (
       <div className="responsive-container">
+        <div className="back-button-container">
+          <button
+            type="button"
+            className="back-button"
+            onClick={this.onClickBack}
+          >
+            Back
+          </button>
+        </div>
         <img src={teamBannerURL} alt="team banner" className="team-banner" />
         <LatestMatch latestMatchData={latestMatch} />
         {this.renderRecentMatchesList()}
+        <PieChart data={matchStatistics} />
       </div>
     )
   }

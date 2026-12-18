@@ -3,6 +3,7 @@
   display: flex;
   justify-content: center;
   min-height: 100vh;
+  padding-bottom: 48px;
 }
 
 .rcb {
@@ -47,6 +48,36 @@
   .responsive-container {
     margin-top: 96px;
     max-width: 1110px;
+  }
+}
+
+.back-button-container {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 16px;
+}
+
+.back-button {
+  background-color: #0f172a;
+  color: #ffffff;
+  font-family: 'Bree Serif';
+  font-size: 14px;
+  padding: 8px 20px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.back-button:hover {
+  background-color: #1e293b;
+  border-color: #ffffff;
+}
+
+@media screen and (min-width: 768px) {
+  .back-button {
+    font-size: 16px;
+    padding: 10px 24px;
   }
 }
 
